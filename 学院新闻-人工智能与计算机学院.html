@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学院新闻 - 人工智能与计算机学院</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > a {
+            color: white;
+            text-decoration: none;
+            padding: 20px 25px;
+            display: block;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-item:hover > a {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        .dropdown a {
+            color: #333;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .dropdown a:hover {
+            background: #f0f7ff;
+            color: #1e3a8a;
+            padding-left: 25px;
+        }
+
+        /* Banner */
+        .banner {
+            height: 200px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #60a5fa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .side-menu {
+            background: white;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .menu-item {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .menu-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            color: #333;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .menu-header:hover {
+            background: #f8fafc;
+            color: #1e3a8a;
+        }
+
+        .menu-item.active .menu-header {
+            background: #eff6ff;
+            color: #1e3a8a;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+            font-size: 12px;
+        }
+
+        .menu-item.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            background: #fafafa;
+        }
+
+        .menu-item.active .submenu {
+            max-height: 500px;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 12px 20px 12px 40px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .submenu a:hover {
+            color: #1e3a8a;
+            background: #f0f7ff;
+            border-left-color: #3b82f6;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 30px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            color: #666;
+            font-size: 14px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: #1e3a8a;
+        }
+
+        .breadcrumb .current {
+            color: #1e3a8a;
+            font-weight: 500;
+        }
+
+        .page-title {
+            font-size: 28px;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3b82f6;
+            display: inline-block;
+        }
+
+        /* News List */
+        .news-list {
+            list-style: none;
+        }
+
+        .news-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .news-item:hover {
+            padding-left: 10px;
+            background: #fafafa;
+            margin: 0 -10px;
+            padding-right: 10px;
+            border-radius: 6px;
+        }
+
+        .news-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            background: #3b82f6;
+            transition: height 0.3s;
+            border-radius: 2px;
+        }
+
+        .news-item:hover::before {
+            height: 60%;
+        }
+
+        .news-title {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            flex: 1;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-title::before {
+            content: '▪';
+            color: #3b82f6;
+            font-size: 12px;
+        }
+
+        .news-title:hover {
+            color: #1e3a8a;
+        }
+
+        .news-date {
+            color: #999;
+            font-size: 14px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-date::before {
+            content: '📅';
+            font-size: 12px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: #666;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .page-btn:hover {
+            background: #f0f7ff;
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .page-btn.active {
+            background: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1e3a8a;
+                flex-direction: column;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                box-shadow: none;
+                background: #2563eb;
+            }
+
+            .nav-item:hover .dropdown {
+                display: block;
+            }
+
+            .dropdown a {
+                color: white;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .news-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .news-date {
+                font-size: 12px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-content {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .news-item {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .news-item:nth-child(1) { animation-delay: 0.1s; }
+        .news-item:nth-child(2) { animation-delay: 0.2s; }
+        .news-item:nth-child(3) { animation-delay: 0.3s; }
+        .news-item:nth-child(4) { animation-delay: 0.4s; }
+        .news-item:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="#" class="logo">
+                <div style="width:50px;height:50px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1e3a8a;font-weight:bold;font-size:20px;">AI</div>
+                <div>
+                    <div style="font-size:20px;">人工智能与计算机学院</div>
+                    <div style="font-size:12px;opacity:0.9;font-weight:normal;">School of AI and Computer Science</div>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            
+            <ul class="nav" id="nav">
+                <li class="nav-item">
+                    <a href="#">网站首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#">学院概况</a>
+                    <div class="dropdown">
+                        <a href="#">学院简介</a>
+                        <a href="#">学院领导</a>
+                        <a href="#">内设机构</a>
+                        <a href="#">院长信箱</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#">学院动态</a>
+                    <div class="dropdown">
+                        <a href="#">通知公告</a>
+                        <a href="#">学院新闻</a>
+                        <a href="#">讲座报告</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#">师资队伍</a>
+                    <div class="dropdown">
+                        <a href="#">教授</a>
+                        <a href="#">副教授</a>
+                        <a href="#">讲师</a>
+                        <a href="#">兼聘导师</a>
+                        <a href="#">师资招聘</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#">人才培养</a>
+                    <div class="dropdown">
+                        <a href="#">本科生教育</a>
+                        <a href="#">研究生教育</a>
+                        <a href="#">标志成果</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#">科学研究</a>
+                    <div class="dropdown">
+                        <a href="#">平台基地</a>
+                        <a href="#">科研团队</a>
+                        <a href="#">标志成果</a>
+                        <a href="#">社会服务</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#">English</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="banner">
+        学院新闻
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-title">学院动态</div>
+            <div class="side-menu">
+                <div class="menu-item">
+                    <div class="menu-header" onclick="toggleSubmenu(this)">
+                        <span>通知公告</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#">学术通知</a>
+                        <a href="#">行政通知</a>
+                        <a href="#">学生通知</a>
+                    </div>
+                </div>
+                <div class="menu-item active">
+                    <div class="menu-header" onclick="toggleSubmenu(this)">
+                        <span>学院新闻</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#">党政新闻</a>
+                        <a href="#">教学科研</a>
+                        <a href="#">学生活动</a>
+                        <a href="#">合作交流</a>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-header" onclick="toggleSubmenu(this)">
+                        <span>讲座报告</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <a href="#">学术讲座</a>
+                        <a href="#">技术报告</a>
+                        <a href="#">名师讲堂</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="breadcrumb">
+                <span>📍</span>
+                <a href="#">网站首页</a>
+                <span>&gt;</span>
+                <a href="#">学院动态</a>
+                <span>&gt;</span>
+                <span class="current">学院新闻</span>
+            </div>
+
+            <h1 class="page-title">学院新闻</h1>
+
+            <ul class="news-list">
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院赴苏州开展"访企拓岗促就业"专项行动">
+                        人工智能与计算机学院赴苏州开展"访企拓岗促就业"专项行动
+                    </a>
+                    <span class="news-date">2026-03-25</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院开展雷锋月主题志愿服务活动">
+                        人工智能与计算机学院开展雷锋月主题志愿服务活动
+                    </a>
+                    <span class="news-date">2026-03-20</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院本科生第二党支部开展"智享服务日"活动">
+                        人工智能与计算机学院本科生第二党支部开展"智享服务日"活动
+                    </a>
+                    <span class="news-date">2026-03-20</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="江苏省无锡技师学院来访">
+                        江苏省无锡技师学院来访
+                    </a>
+                    <span class="news-date">2026-03-18</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院2026年寒假训练营顺利举办">
+                        人工智能与计算机学院2026年寒假训练营顺利举办
+                    </a>
+                    <span class="news-date">2026-01-24</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院开展2026年寒假假期安全走访检查工作">
+                        人工智能与计算机学院开展2026年寒假假期安全走访检查工作
+                    </a>
+                    <span class="news-date">2026-01-24</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院召开本科生学风建设座谈会">
+                        人工智能与计算机学院召开本科生学风建设座谈会
+                    </a>
+                    <span class="news-date">2026-01-18</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院召开2025年度学生党支部书记述职考核会议">
+                        人工智能与计算机学院召开2025年度学生党支部书记述职考核会议
+                    </a>
+                    <span class="news-date">2026-01-08</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="人工智能与计算机学院、法学院与无锡市军休中心联合开展关爱慰问活动">
+                        人工智能与计算机学院、法学院与无锡市军休中心联合开展"民族一家亲，关爱育新人"关爱慰问活动
+                    </a>
+                    <span class="news-date">2026-01-06</span>
+                </li>
+                <li class="news-item">
+                    <a href="#" class="news-title" title="佩戴团徽担使命，青春启航赴新程：人工智能与计算机学院举行新团员入团仪式">
+                        佩戴团徽担使命，青春启航赴新程：人工智能与计算机学院举行新团员入团仪式
+                    </a>
+                    <span class="news-date">2025-12-19</span>
+                </li>
+            </ul>
+
+            <div class="pagination">
+                <a href="#" class="page-btn disabled">首页</a>
+                <a href="#" class="page-btn disabled">上页</a>
+                <span class="page-btn active">1</span>
+                <a href="#" class="page-btn">2</a>
+                <a href="#" class="page-btn">3</a>
+                <a href="#" class="page-btn">4</a>
+                <a href="#" class="page-btn">5</a>
+                <span style="padding:8px 0;color:#999;">...</span>
+                <a href="#" class="page-btn">35</a>
+                <a href="#" class="page-btn">下页</a>
+                <a href="#" class="page-btn">尾页</a>
+                <span style="padding:8px 0;color:#666;font-size:14px;margin-left:10px;">共35页</span>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>友情链接</h3>
+                <p><a href="#">江南大学主页</a></p>
+                <p><a href="#">信息化建设管理处</a></p>
+                <p>校内备案号：JW备170150</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p>地址：江苏省无锡市蠡湖大道1800号</p>
+                <p>邮编：214122</p>
+                <p>电话：0510-85327307</p>
+                <p>邮箱：rgznxy@jiangnan.edu.cn</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <p><a href="#">本科生教育</a></p>
+                <p><a href="#">研究生教育</a></p>
+                <p><a href="#">科研平台</a></p>
+                <p><a href="#">师资招聘</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 人工智能与计算机学院 版权所有 | 技术支持：信息化建设管理处</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        // Sidebar Submenu Toggle
+        function toggleSubmenu(element) {
+            const menuItem = element.parentElement;
+            const isActive = menuItem.classList.contains('active');
+            
+            // Close all menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked menu item if it wasn't active
+            if (!isActive) {
+                menuItem.classList.add('active');
+            }
+        }
+
+        // Add hover effects for news items
+        document.querySelectorAll('.news-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(5px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Smooth scroll animation on page load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
